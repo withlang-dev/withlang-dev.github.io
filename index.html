@@ -464,7 +464,7 @@ const fizz=$('#fizz'),example=$('#example');
 const samples={fizzbuzz:fizz.querySelector('code').textContent,inline:example.querySelector('code').textContent,...{
   "fizzbuzz-7": "for i in 1..=100:\n    match (i % 3, i % 7):\n        (0, 0) => \"FizzBuzz\"\n        (0, _) => \"Fizz\"\n        (_, 0) => \"Buzz\"\n        _      => f\"{i}\"\n    |> print",
   "indentation": "let times = [72, 310, 96, 850]\nlet limit = 250\n\nfor ms in times:\n    if ms >= limit:\n        print(ms)",
-  "braces": "let times = [72, 310, 96, 850]\nlet limit = 250\n\nfor ms in times {\n    if ms >= limit {\n        print(ms)\n    }\n}",
+  "braces": "let times = [72, 310, 96, 850]\nlet limit = 250\n\nfor ms in times { if ms >= limit { print(ms) } }",
   "greet": "fn greet(s: str): f\"Hi, {s}!\"\n\nfor s in [\"Ada\", \"Grace\", \"Lin\"]:\n    print(greet(s))",
   "resource": "type Room { id: i32 }\n\nimpl Drop for Room:\n    move fn drop():\n        print(f\"Closed {id}\")\n\nfn main:\n    let room = Room { id: 7 }\n    print(f\"Opened {room.id}\")",
   "math": "use c_import(\"math.h\")\n\nlet diagonal = hypot(3.0, 4.0)\nprint(diagonal)",
