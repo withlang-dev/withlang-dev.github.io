@@ -713,7 +713,7 @@ const samples={fizzbuzz:fizz.querySelector('code').textContent,inline:example.qu
   "expanded": "let times = [72, 310, 96, 850]\nlet limit = 250\n\nfor ms in times {\n    if ms >= limit {\n        print(ms)\n    }\n}",
   "visit":visitText,
   "borrow":visitText.replace('room: Room','room: &Room'),
-  "greet": "fn greet(s: str): f\"Hi, {s}!\"\n\nfor s in [\"Ada\", \"Grace\", \"Lin\"]:\n    print(greet(s))",
+  "greet": "fn greet(s: str): f\"Hi, {s}!\"\n\nfor s in [\"Ada\", \"Grace\", \"Lin\"]:\n    greet(s) |> print",
   "resource": "type Room { id: i32 }\n\nimpl Drop for Room:\n    move fn drop():\n        print(f\"Closed {id}\")\n\nfn main:\n    let room = Room { id: 7 }\n    print(f\"Opened {room.id}\")",
   "math": "use c_import(\"math.h\")\n\nlet diagonal = hypot(3.0, 4.0)\nprint(diagonal)",
   "filter": "let xs = [1, 2, 3, 4, 5]\nlet odds = [x for x in xs if x % 2 == 1]\n\nfor n in odds: print(n * n)"
