@@ -150,6 +150,10 @@ video{display:block;width:100%;height:auto}
 .steps li span{grid-column:2;overflow-wrap:anywhere}
 .steps code{font-size:14px}
 .steps .text-link{font-size:inherit}
+.source-actions{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.source-actions button{display:grid;place-items:center;width:36px;height:36px;color:var(--sea);border:1px solid var(--rule);border-radius:8px}
+.source-actions button:hover{border-color:var(--sea)}
+.steps textarea{grid-column:2;min-width:0;margin-top:12px;padding:12px;background:var(--code);color:var(--code-ink);font:13px/1.6 var(--mono);border:1px solid var(--edge);border-radius:8px;resize:vertical}
 .install-grid{align-items:start;grid-template-columns:.82fr 1.18fr;gap:7%}
 .install .choices{margin-bottom:18px}
 .console{font:14px/1.7 var(--mono);background:var(--code);border:1px solid var(--edge);color:var(--code-ink);padding:18px 12px 18px 20px;border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -374,7 +378,43 @@ for ms in times:
     <ol class="steps">
      <li data-n="01"><span><a href="#install" class="text-link">Install With</a>, then start a project.</span><code>with init spiral</code></li>
      <li data-n="02"><span>Enter the project and fetch raylib.</span><code>cd spiral<br>with get c.raylib</code></li>
-     <li data-n="03"><span>Replace <code>src/main.with</code> with <a class="text-link" href="https://github.com/withlang-dev/with/blob/main/examples/spiral/src/main.with">the spiral source <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a></span></li>
+     <li data-n="03"><span>Replace <code>src/main.with</code> with <span class="source-actions">
+      <a class="text-link" href="https://github.com/withlang-dev/with/blob/ef7efad0c93becaf11152e2014825eb57edbf856/examples/spiral/src/main.with">the spiral source <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+      <button aria-label="Copy spiral source" title="Copy spiral source" data-copy><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg></button>
+     </span></span>
+     <textarea hidden readonly rows="8" wrap="off" aria-label="Spiral source">use c_import("raylib.h")
+
+fn main:
+    SetTraceLogLevel(LOG_WARNING)
+    InitWindow(600, 600, "with — spiral")
+    defer: CloseWindow()
+    SetTargetFPS(60)
+
+    let background = Color { r: 14, g: 16, b: 26, a: 255 }
+
+    while not WindowShouldClose():
+        BeginDrawing()
+        defer: EndDrawing()
+        ClearBackground(background)
+
+        // raylib draws in f32; the clock is the one f64, which converts where f32 is demanded (D182).
+        let t: f32 = GetTime()
+        let mouse = GetMousePosition()
+
+        for i in 0..140:
+            let p: f32 = i / 140.0
+            let angle = p * 4 * PI + t * 0.8
+            let radius = 40 + p * 220 + sin(t * 1.4 + p * 6) * 30
+            let color = ColorFromHSV(p * 360 + t * 50, 0.85, 1)
+            DrawCircleV(Vector2 {
+                mouse.x + cos(angle) * radius,
+                mouse.y + sin(angle) * radius
+            }, 3 + p * 4, color)
+
+        DrawText("move the mouse", 20, 20, 20, LIGHTGRAY)
+        DrawFPS(20, 560)
+</textarea>
+     </li>
      <li data-n="04"><span>Build and open the window.</span><code>with run</code></li>
     </ol>
     <a class="text-link" href="https://github.com/withlang-dev/with/tree/main/examples/spiral">Project and platform notes <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
@@ -570,15 +610,19 @@ function feedback(text){
  notice=setTimeout(()=>$('#feedback').textContent='',2400);
 }
 $$('[data-copy]').forEach(btn=>btn.onclick=async()=>{
- const box=btn.closest('.editor,.console');
- const code=box.querySelector('code');
+ const box=btn.closest('.editor,.console,.steps li');
+ const code=box.querySelector('textarea')||box.querySelector('code');
  const text=box.dataset.source?samples[box.dataset.source]:code.textContent;
  try{
   await navigator.clipboard.writeText(text);
-  feedback(box.dataset.source?'Source copied':'Command copied');
+  feedback(box.classList.contains('console')?'Command copied':'Source copied');
  }catch{
-  const range=document.createRange();range.selectNodeContents(code);
-  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  if(code.matches('textarea')){
+   code.hidden=false;code.focus();code.select();
+  }else{
+   const range=document.createRange();range.selectNodeContents(code);
+   const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  }
   feedback('Selected. Copy with ⌘C or Ctrl+C.');
  }
 });
