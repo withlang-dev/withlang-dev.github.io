@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>With — The luxury of writing less</title>
-<meta name="description" content="With is a native systems language with the ease of a script. Explore real programs, from a single line to a game, and take the source with you.">
+<meta name="description" content="With is a systems language that reads like a script. Explore native code, compile-time ownership checks and direct access to C, from FizzBuzz to a game.">
 <meta name="theme-color" content="#0b1014">
 <link rel="canonical" href="https://withlang.org/">
 <meta property="og:title" content="With — The luxury of writing less">
-<meta property="og:description" content="A native systems language with the ease of a script. Explore real programs and take the source with you.">
+<meta property="og:description" content="A systems language with the ease of a script. Native code, compile-time ownership checks and direct access to C.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://withlang.org/">
 <meta property="og:site_name" content="With">
@@ -18,7 +18,9 @@
 <meta property="og:image:alt" content="With drawing a colorful spiral in a native window">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="With — The luxury of writing less">
+<meta name="twitter:description" content="A systems language with the ease of a script. Native code, compile-time ownership checks and direct access to C.">
 <meta name="twitter:image" content="https://withlang.org/assets/social-card.jpg">
+<meta name="twitter:image:alt" content="With drawing a colorful spiral in a native window">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1014'/%3E%3Cpath d='M10 19 L20 45 L29 25 L38 45 L48 19' fill='none' stroke='%237ce9cd' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='43' r='3.5' fill='%23c4afff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +56,7 @@ h2{font-size:clamp(40px,4.25vw,62px)}
 h3{font-size:28px}
 em{font:italic 1.12em/.95 var(--serif);letter-spacing:-.021em;color:var(--sea)}
 code,pre,kbd,.mono{font-family:var(--mono);font-weight:400;font-variant-ligatures:none}
-p code,li code{color:var(--ink);font-size:.9em}
+p code,.steps li>span code,.local code,.fine code{color:var(--ink);font-size:.9em;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:5px;padding:.1em .35em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .eyebrow,.tag{font:500 12px/1.5 var(--mono);letter-spacing:.105em;text-transform:uppercase;gap:10px;color:var(--sea)}
 .eyebrow{margin-bottom:22px}
 .eyebrow:before{content:"";width:26px;height:1px;background:currentColor}
@@ -80,7 +82,7 @@ nav svg{width:13px}
 .skip{position:fixed;top:-90px;left:16px;padding:6px 18px;background:var(--plate);z-index:9}
 .skip:focus{top:8px}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 55% 70% at 78% 52%,var(--purple),transparent),radial-gradient(ellipse 65% 80% at 25% 115%,var(--glow),transparent)}
-.hero-grid{display:grid;grid-template-columns:.96fr 1.04fr;align-items:center;gap:6%;padding-top:clamp(78px,8vw,130px);padding-bottom:clamp(148px,13vw,215px)}
+.hero-grid{display:grid;grid-template-columns:.96fr 1.04fr;align-items:center;gap:6%;padding-top:clamp(56px,5vw,90px);padding-bottom:clamp(104px,9vw,155px)}
 .waves{width:100%;height:100%;position:absolute;inset:0;z-index:-1;pointer-events:none;stroke-width:1}
 .release{font:400 13px var(--mono);color:var(--body);display:inline-flex;align-items:center;gap:7px}
 .release:before{content:"";height:7px;width:7px;background:var(--sea);border-radius:50%;box-shadow:0 0 0 4px var(--glow);margin:0 3px}
@@ -103,7 +105,7 @@ h1 em{font-size:1.22em}
 .line{display:block;white-space:pre;min-height:1.8em}
 .line:before{display:inline-block;content:attr(data-line);color:#8697a7;width:2ch;text-align:right;margin:0 1.8em 0 1.25em;font-size:.84em;user-select:none}
 .kw{color:var(--lilac)}.str{color:var(--teal)}.num{color:var(--gold)}.call{color:#8fceff}.comment{color:#9dabb9}
-.changed{color:var(--gold);border-radius:4px;border-bottom:1px dashed #ffd6a28c}
+.changed{color:var(--gold);border-radius:3px;background:#ffc6831c;box-shadow:0 0 0 2px #ffc6831c}
 .result{border-top:1px solid var(--edge);background:#060c124a;padding:19px 26px 23px}
 .result .tag{font-size:11px;color:#99acbb}
 .answer{display:flex;align-items:center;gap:13px;margin-top:13px;flex-wrap:wrap}
@@ -113,7 +115,13 @@ h1 em{font-size:1.22em}
 .flip{border:1px solid #41515e;background:#ffffff06;color:#e1e9f1;border-radius:8px;padding:9px 13px;font:600 14px var(--sans);display:inline-flex;align-items:center;gap:8px}
 .flip:hover{background:#83ebce12;color:var(--teal);border-color:#73cab4}
 .flip svg{width:17px}
-.section{padding:102px 0;border-top:1px solid var(--rule)}
+.proof{border-top:1px solid var(--rule)}
+.proof .wrap{display:grid;grid-template-columns:1fr 1.3fr 1fr .87fr;gap:20px;padding:32px 0}
+.proof a{display:grid;grid-template-columns:auto 1fr;align-content:start;gap:2px 13px;line-height:1.45}
+.proof svg{grid-row:span 2;width:23px;height:23px;stroke-width:1.55;color:var(--sea)}
+.proof strong{font-size:16px;letter-spacing:-.02em}
+.proof span{color:var(--body);font-size:14px}
+.section{padding:90px 0;border-top:1px solid var(--rule)}
 .intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:48px}
 .lesson{display:grid;grid-template-columns: .73fr 1.27fr;gap:7%;align-items:start}
 .lesson .editor{box-shadow:none}
@@ -137,27 +145,75 @@ h1 em{font-size:1.22em}
 .split,.story,.install-grid{display:grid;align-items:center;grid-template-columns:1.1fr 1fr;gap:8%}
 .split p,.story p,.install-grid p{font-size:17px;margin:22px 0;max-width:54ch}
 #start,.install{background:var(--plate)}
+#format{font-size:12px;padding:5px 10px;margin-left:auto}
+#safety{background:radial-gradient(ellipse at 85% 42%,var(--purple),transparent 60%)}
+#safety .split{grid-template-columns:.92fr 1.08fr}
+#visit pre{font-size:14px;line-height:1.7}
+#visit .result{padding-block:16px}
+#visit samp{font:14px/1.5 var(--mono);display:block;margin-top:8px;color:#ffb4a0}
+#visit .success samp{color:var(--teal)}
+.line.error{background:#ff836113;box-shadow:inset 2px 0 #ffa185}
+.line.error:before{color:#ffa185}
+#verdict{font-size:16px;min-height:4.95em;margin-bottom:10px}
+#safety .local{line-height:2.1}
+.links{gap:12px 20px;flex-wrap:wrap}
+#tools .split{grid-template-columns:1fr .9fr}
+.commands,.commands dd{margin:0}
+.commands div,.game-links a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--rule);font-weight:600}
+.commands div:last-child,.game-links{border-bottom:1px solid var(--rule)}
+.commands code,.game-links span{font:14px var(--mono);color:var(--sea);white-space:nowrap}
+.commands dd{display:flex;align-items:center;gap:10px}
+.commands div{align-items:center;padding:7px 0}
+.commands button{display:grid;place-items:center;min-width:36px;min-height:36px;border-radius:7px;color:var(--muted)}
+.commands button:hover{background:var(--glow);color:var(--sea)}
+.game-links{margin:22px 0 30px}
+#wipe-title{font-weight:800;letter-spacing:-.055em;text-transform:uppercase;font-size:clamp(36px,4.1vw,60px)}
+#wipe-title span{color:var(--iris)}
+#compiler{margin-top:64px;border-top:1px solid var(--rule);padding-top:36px;display:grid;align-items:baseline;grid-template-columns:auto 1fr auto;gap:24px 4%}
+#compiler .eyebrow{margin:0}
+#compiler p{font-size:18px;color:var(--ink);line-height:1.55}
+.closing{background:linear-gradient(115deg,var(--glow),transparent 60%,var(--purple))}
+.closing>.wrap{flex-wrap:wrap;gap:26px}
+.install details{margin-top:18px}
+.install details p.fine{margin:10px 0 0;line-height:1.9;overflow-wrap:anywhere}
+summary{font-size:14px;color:var(--sea);cursor:pointer;font-weight:650}
 .movie{background:#090e14;border-radius:17px;overflow:hidden;border:1px solid var(--edge);position:relative;line-height:0}
 video{display:block;width:100%;height:auto}
+.play{position:absolute;inset:0;display:grid;place-content:center;color:white;background:#0508131f}
+.play span{border:1px solid #ffffff59;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;background:#08131be8;font:700 15px var(--sans);padding:15px 22px;box-shadow:0 6px 35px #0007}
+.play svg{fill:var(--teal);stroke:none}
+.play:hover span,.play:focus-visible span{border-color:var(--teal);color:var(--teal)}
+.play:focus-visible{outline-offset:-5px}
 .story{grid-template-columns: .91fr 1.09fr}
 .story .movie{max-width:500px;justify-self:end}
 .fine{font-size:13px;line-height:1.6;color:var(--muted);display:block;margin-top:13px}
 .fine.row{display:flex;flex-wrap:wrap;gap:6px 12px}
 .steps{list-style:none;padding:0;margin:28px 0}
-.steps li{display:grid;grid-template-columns:2em auto;border-top:1px solid var(--rule);padding:14px 0;align-items:baseline;line-height:1.6;font-size:15px}
+.steps li{display:grid;grid-template-columns:2em minmax(0,1fr);border-top:1px solid var(--rule);padding:14px 0;align-items:baseline;line-height:1.6;font-size:15px}
 .steps li:before{content:attr(data-n);color:var(--sea);font:12px var(--mono)}
 .steps li>code{grid-column:2;color:var(--sea);padding-top:4px}
-.steps li span{grid-column:2;overflow-wrap:anywhere}
-.steps code{font-size:14px}
+.steps li>span{grid-column:2;overflow-wrap:anywhere}
+.steps li>code,.steps li>span code{font-size:14px}
 .steps .text-link{font-size:inherit}
-.source-actions{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
-.source-actions button{display:grid;place-items:center;width:36px;height:36px;color:var(--sea);border:1px solid var(--rule);border-radius:8px}
-.source-actions button:hover{border-color:var(--sea)}
-.steps textarea{grid-column:2;min-width:0;margin-top:12px;padding:12px;background:var(--code);color:var(--code-ink);font:13px/1.6 var(--mono);border:1px solid var(--edge);border-radius:8px;resize:vertical}
+#spiral{grid-column:2;margin:12px 0 4px;font-size:12px;box-shadow:none;border-radius:12px}
+#spiral .bar{min-height:44px;padding:3px 9px 3px 16px}
+#spiral .filename{gap:5px}
+#spiral .filename svg{width:15px}
+#spiral pre{line-height:1.8;padding:12px 16px}
+#spiral code{white-space:pre-wrap;overflow-wrap:anywhere}
+#spiral .line{white-space:pre-wrap;overflow-wrap:anywhere}
+#spiral .line:before{display:none}
+#expand{border-top:1px solid var(--edge);padding:10px;font:650 13px var(--sans);color:var(--teal);width:100%}
+#expand:hover{background:var(--glow)}
+#expand:focus-visible{outline-offset:-4px}
+#spiral.compact .line:nth-child(n+7){display:none}
+#spiral:not(.compact) pre{max-height:30em}
+#start .story{grid-template-columns:1fr 1fr}
+#start figcaption a{font-size:inherit}
 .install-grid{align-items:start;grid-template-columns:.82fr 1.18fr;gap:7%}
 .install .choices{margin-bottom:18px}
 .console{font:14px/1.7 var(--mono);background:var(--code);border:1px solid var(--edge);color:var(--code-ink);padding:18px 12px 18px 20px;border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.console code{overflow-wrap:anywhere;white-space:pre-wrap}
+.console code{white-space:pre;overflow-x:auto;scrollbar-width:thin;min-width:0;scrollbar-color:#71859a transparent}
 .console .tools{flex:none}
 .install .fine a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
 .install .fine{font-size:14px}
@@ -177,12 +233,29 @@ footer h3{font-size:15px;letter-spacing:0;margin-bottom:14px}
 #feedback:empty{display:none}
 @media(min-width:1650px){.wrap{width:min(1310px,87%)}}
 @media(max-width:1150px){
+ .proof .wrap{gap:16px}
+ .proof a{gap:3px 9px}
+ .proof span{font-size:13px}
+ #compiler{grid-template-columns:1fr auto;gap:14px 36px}
+ #compiler .eyebrow{grid-column:1/-1}
+ #safety .split{gap:4%}
+ #tools .split{grid-template-columns:.88fr 1.12fr}
+ .commands dt{font-size:14px}
+ .commands code{font-size:13px}
+ #visit pre{font-size:13px}
  nav{gap:22px;margin:0}.hero-grid{gap:4%;grid-template-columns:.91fr 1.09fr}
  .result{padding-inline:20px}.hero .result{gap:8px}.answer{gap:8px}.answer strong+.n{margin-left:6px}
  .lesson,.story,.split,.install-grid{gap:5%}.hero .editor{font-size:14px}
  .editor pre{font-size:14px}.install .choices button{padding-inline:11px}
 }
 @media(max-width:965px){
+ .commands div{flex-wrap:wrap;gap:0}
+ .commands dd{justify-content:space-between;width:100%}
+ .proof .wrap{grid-template-columns:1fr 1fr;gap:22px}
+ #visit pre{font-size:12px}
+ #format{font-size:11px;padding:5px 6px}
+ .detail .bar{gap:5px}
+ .game-links a{font-size:14px}
  nav{gap:16px;font-size:13px}.head-tools{gap:10px}
  .hero-grid{gap:30px;grid-template-columns:1fr 1.15fr}
  h1{font-size:clamp(52px,6.9vw,67px)}
@@ -198,6 +271,15 @@ footer h3{font-size:15px;letter-spacing:0;margin-bottom:14px}
  .section{padding:72px 0}
 }
 @media(max-width:840px){
+ #safety .split,#start .story,#tools .split,#compiler{grid-template-columns:1fr}
+ #compiler{margin-top:40px}
+ #verdict{min-height:0}
+ #visit pre{font-size:14px}
+ .closing .row{justify-content:center}
+ .closing{text-align:center}
+ #start .story figure{margin:auto}
+ #start figcaption{font-size:14px}
+ .proof .wrap{max-width:600px}
  .headrow{height:64px}#menu{display:grid}nav{display:none}
  nav.open{display:flex;position:absolute;top:100%;background:var(--bg);inset-inline:0;padding:12px 5% 24px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 25px 30px #03070c25}
  nav a{font-size:16px;line-height:3;border-bottom:1px solid var(--rule)}
@@ -221,6 +303,25 @@ footer h3{font-size:15px;letter-spacing:0;margin-bottom:14px}
  .waves{height:67%;top:auto}
 }
 @media(max-width:560px){
+ .proof .wrap{padding:26px 0;gap:22px 14px}
+ .proof a{display:flex;flex-direction:column;gap:4px}
+ .proof strong{font-size:14px}
+ .proof svg{width:21px;height:21px;margin-bottom:3px}
+ .proof span{font-size:12px}
+ #visit pre{font-size:clamp(11px,3.1vw,14px)}
+ #visit samp{font-size:12px}
+ #visit .line{white-space:pre-wrap;overflow-wrap:anywhere}
+ #spiral .filename{font-size:12px}
+ .commands div,.game-links a,.commands code,.game-links span{font-size:13px}
+ #compiler p{font-size:16px}
+ #styles{gap:4px}
+ #styles button{padding-inline:10px}
+ #format:not([hidden])+.tools span{display:none}
+ #format{margin-left:auto}
+ .closing .btn{padding:13px;font-size:14px}
+ .closing .links{gap:10px}
+ #example .bar{gap:3px}
+ .hero .result .tag{font-size:9px;letter-spacing:.04em}
  .wrap{width:calc(100% - 36px)}
  .hero-grid{padding:45px 0 90px;gap:35px}
  .hero-grid .actions{gap:11px}
@@ -249,6 +350,16 @@ footer h3{font-size:15px;letter-spacing:0;margin-bottom:14px}
  footer{padding-top:48px}.foot-grid{gap:26px 18px}.foot-grid .wordmark{font-size:24px}
 }
 @media(max-width:380px){
+ .head-tools .btn{white-space:nowrap}
+ .head-tools .btn svg{display:none}
+ .headrow{gap:6px}
+ .commands dd{gap:4px}
+ .commands code{font-size:12px}
+ #example .filename svg{display:none}
+ #example .tools{gap:0}
+ #example .tools button{min-width:33px;padding:3px}
+ #ownership button{font-size:12px;padding-inline:8px}
+ .game-links a,.game-links span{font-size:12px}
  .hero .btn{font-size:13px;padding:12px}
  .hero .btn svg{display:none}
  .hero .result{flex-wrap:wrap;gap:12px}
@@ -273,7 +384,7 @@ footer h3{font-size:15px;letter-spacing:0;margin-bottom:14px}
 #leave:hover{color:var(--teal)}
 #fizz{scroll-margin-top:20px}
 #fizz:focus{outline:none}
-@media(scripting:none){#guide{display:none}}
+@media(scripting:none){#guide,#expand{display:none}}
 </style>
 </head>
 <body id="home">
@@ -291,7 +402,7 @@ footer h3{font-size:15px;letter-spacing:0;margin-bottom:14px}
  <div class="wrap row between headrow">
   <a href="#home" class="wordmark" aria-label="With home"><svg aria-hidden="true" viewBox="0 0 42 34"><use href="#mark"/></svg><span>with<b>.</b></span></a>
   <nav id="nav" aria-label="Main">
-   <a href="#code">Examples</a><a href="#start">Get started</a><a href="#wipe">Showcase</a><a href="https://github.com/withlang-dev/with/blob/main/docs/guide/with-idiomatic-guide.md">Docs <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a><a href="https://github.com/withlang-dev/with">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+   <a href="#code">Examples</a><a href="#start">Get started</a><a href="#wipe">Showcase</a><a href="https://github.com/withlang-dev/with/blob/main/docs/guide/with-idiomatic-guide.md">Docs <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a><a href="https://discord.gg/f7u2MRuPSa">Discord <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a><a href="https://github.com/withlang-dev/with">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
   </nav>
   <div class="head-tools">
    <button class="icon" id="theme" aria-label="Switch color theme" title="Switch color theme">
@@ -313,7 +424,7 @@ footer h3{font-size:15px;letter-spacing:0;margin-bottom:14px}
    <div>
     <a class="release" href="https://github.com/withlang-dev/with/releases/latest">With <span id="version">releases</span> <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
     <h1 id="title">The luxury of<br><em>writing less.</em></h1>
-    <p class="lede">With is a systems language that reads like a script. Write a single line or a whole game. Both compile to native code.</p>
+    <p class="lede">With is a systems language that reads like a script. It checks ownership at compile time, calls C directly and builds native programs.</p>
     <div class="row actions"><a class="btn primary" href="#code">Explore examples <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a><button class="btn outline" id="guide" aria-controls="notes" aria-expanded="false">How it works <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button></div>
    </div>
    <figure class="editor" id="fizz" aria-label="Compare two versions of FizzBuzz" tabindex="-1">
@@ -327,7 +438,7 @@ footer h3{font-size:15px;letter-spacing:0;margin-bottom:14px}
         _      => f"{i}"
     |> print</code></pre>
     <figcaption class="result row between">
-     <div><div class="tag">Selected output</div>
+     <div><div class="tag" title="Selected output from two programs run with With v0.16.1">What changes at 15 and 21?</div>
      <div class="answer" aria-live="polite" aria-atomic="true"><span class="n">15 →</span><strong class="str">FizzBuzz</strong><span class="n">21 →</span><strong class="kw">Fizz</strong></div></div>
      <button class="flip" id="flip" title="Compare the captured outputs of two With programs"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#swap"/></svg><span>Change 5 to 7</span></button>
     </figcaption>
@@ -338,6 +449,14 @@ footer h3{font-size:15px;letter-spacing:0;margin-bottom:14px}
    </figure>
   </div>
  </section>
+ <div class="proof">
+  <div class="wrap">
+   <a href="#tools"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z"/></svg><strong>Native code</strong><span>No garbage collector</span></a>
+   <a href="#safety"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg><strong>Memory safety</strong><span>No lifetime annotations</span></a>
+   <a href="#start"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><strong>C interoperability</strong><span>Import headers directly</span></a>
+   <a href="#compiler"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-6l3 3V3m0 5h-5m5 5a9 9 0 0 1-15 6l-3-3v5m0-5h5"/></svg><strong>Self-hosting</strong><span>With compiles itself</span></a>
+  </div>
+ </div>
  <section class="section" id="code" aria-labelledby="tour-title">
   <div class="wrap" id="why">
    <div class="intro"><div><div class="eyebrow">A quick tour</div><h2 id="tour-title">See what With <em>takes care of.</em></h2></div>
@@ -355,6 +474,7 @@ footer h3{font-size:15px;letter-spacing:0;margin-bottom:14px}
      <div class="choices" id="styles" role="group" aria-label="Block style"><button aria-pressed="true">Inline</button><button aria-pressed="false">Indented</button><button aria-pressed="false">Braces</button></div>
      <figure id="example" class="editor">
       <div class="bar row between"><span class="filename row"><svg aria-hidden="true" viewBox="0 0 42 34"><use href="#mark"/></svg><span>inline.with</span></span>
+       <button class="flip" id="format" hidden>Expand</button>
 <div class="tools"><button aria-label="Copy source" title="Copy source" data-copy><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg><span>Copy</span></button><button aria-label="Download source" title="Download source" data-download><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#download"/></svg></button></div></div>
       <pre tabindex="0" aria-label="Example source"><code>let times = [72, 310, 96, 850]
 let limit = 250
@@ -364,9 +484,44 @@ for ms in times:
       <figcaption class="result"><span class="tag">Output</span><span class="output">310
 850</span></figcaption>
      </figure>
-     <div class="local" aria-live="polite">Download the source and run <code id="run">with run inline.with</code></div>
+     <div class="local" aria-live="polite">Run the downloaded example with <code id="run">with run inline.with</code></div>
     </div>
    </div>
+  </div>
+ </section>
+ <section class="section" id="safety" aria-labelledby="safety-title">
+  <div class="wrap split">
+   <div>
+    <div class="eyebrow">Ownership and borrowing</div>
+    <h2 id="safety-title">Safety without <em>ceremony.</em></h2>
+    <p>With aims for Rust’s memory safety without lifetime annotations. The function signature says who owns a resource. The compiler checks every call.</p>
+    <p>Try visiting the same room twice. Change one character in the signature and watch what happens to the second visit.</p>
+    <div class="choices" id="ownership" role="group" aria-label="How visit takes its argument">
+     <button aria-pressed="true">Take ownership</button><button aria-pressed="false">Borrow with &amp;</button>
+    </div>
+    <p id="verdict" aria-live="polite">The first call takes the room. Its destructor would close it when the call ends, so the compiler refuses the second visit.</p>
+    <div class="local">With v0.16.1 · <code id="check-run">with check visit.with</code></div>
+   </div>
+   <figure class="editor" id="visit">
+    <div class="bar row between"><span class="filename row"><svg aria-hidden="true" viewBox="0 0 42 34"><use href="#mark"/></svg><span>visit.with</span></span>
+     <div class="tools"><button aria-label="Copy ownership example" title="Copy source" data-copy><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg><span>Copy</span></button><button aria-label="Download ownership example" title="Download source" data-download><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#download"/></svg></button></div>
+    </div>
+    <pre tabindex="0" aria-label="Visit source"><code>type Room { id: i32 }
+impl Drop for Room:
+    move fn drop(): print(f"Closed {id}")
+
+fn visit(room: Room):
+    print(f"Visiting {room.id}")
+
+fn main:
+    let room = Room { id: 7 }
+    visit(room)
+    visit(room)</code></pre>
+    <figcaption class="result"><span class="tag">Compiler diagnostic · excerpt</span><samp class="output">error: use of moved value
+ --&gt; visit.with:11:11
+11 |     visit(room)
+  |           ^^^^</samp></figcaption>
+   </figure>
   </div>
  </section>
  <section class="section" id="start" aria-labelledby="spiral-title">
@@ -378,11 +533,13 @@ for ms in times:
     <ol class="steps">
      <li data-n="01"><span><a href="#install" class="text-link">Install With</a>, then start a project.</span><code>with init spiral</code></li>
      <li data-n="02"><span>Enter the project and fetch raylib.</span><code>cd spiral<br>with get c.raylib</code></li>
-     <li data-n="03"><span>Replace <code>src/main.with</code> with <span class="source-actions">
-      <a class="text-link" href="https://github.com/withlang-dev/with/blob/ef7efad0c93becaf11152e2014825eb57edbf856/examples/spiral/src/main.with">the spiral source <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
-      <button aria-label="Copy spiral source" title="Copy spiral source" data-copy><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg></button>
-     </span></span>
-     <textarea hidden readonly rows="8" wrap="off" aria-label="Spiral source">use c_import("raylib.h")
+     <li data-n="03"><span>Replace <code>src/main.with</code> with the spiral source.</span>
+     <div id="spiral" class="editor">
+      <div class="bar row between">
+       <a href="https://github.com/withlang-dev/with/blob/ef7efad0c93becaf11152e2014825eb57edbf856/examples/spiral/src/main.with" class="filename row" aria-label="Open spiral source on GitHub"><span>src/main.with</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+       <div class="tools"><button aria-label="Copy spiral source" title="Copy spiral source" data-copy><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg><span>Copy</span></button></div>
+      </div>
+      <pre tabindex="0" aria-label="Spiral source" id="spiral-code"><code>use c_import("raylib.h")
 
 fn main:
     SetTraceLogLevel(LOG_WARNING)
@@ -413,14 +570,16 @@ fn main:
 
         DrawText("move the mouse", 20, 20, 20, LIGHTGRAY)
         DrawFPS(20, 560)
-</textarea>
+</code></pre>
+      <button aria-expanded="false" id="expand" aria-controls="spiral-code">Show full source</button>
+     </div>
      </li>
      <li data-n="04"><span>Build and open the window.</span><code>with run</code></li>
     </ol>
     <a class="text-link" href="https://github.com/withlang-dev/with/tree/main/examples/spiral">Project and platform notes <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
    </div>
    <figure><div class="movie"><video controls playsinline preload="none" poster="assets/spiral-poster.jpg" width="876" height="866" aria-label="Recorded terminal session building a native window with a colorful spiral"><source src="assets/spiral.mp4" type="video/mp4"><a href="assets/spiral.mp4">Watch the spiral</a></video></div>
-    <figcaption class="fine row between">Original spiral demo · 28 seconds <a href="https://github.com/withlang-dev/with/blob/main/uat/raylib_spiral.uat">See the pixel test <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a></figcaption>
+    <figcaption class="fine">Our automated test renders the spiral in memory and compares the pixels with a reference image. <a class="text-link" href="https://github.com/withlang-dev/with/blob/main/uat/raylib_spiral.uat">See the test ↗</a> · <a class="text-link" href="assets/spiral.mp4">Open video ↗</a></figcaption>
    </figure>
   </div>
  </section>
@@ -428,25 +587,61 @@ fn main:
   <div class="wrap split">
    <figure><div class="movie"><video controls playsinline preload="none" poster="assets/wipe-poster.jpg" width="1114" height="720" aria-label="WIPE Survival gameplay"><source src="assets/wipe-showcase.mp4" type="video/mp4"><a href="assets/wipe-showcase.mp4">Watch the game</a></video></div>
    <figcaption class="fine row between">Gameplay capture · 25 seconds <a href="assets/wipe-showcase.mp4">Open video <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a></figcaption></figure>
-   <div><div class="eyebrow">Built with With</div><h2 id="wipe-title">WIPE<em> Survival</em></h2>
-   <p>The same library that drew the spiral powers a twin-stick survival game. Watch the grid bend around the ship, then open the With code behind the movement, lighting and sound.</p>
+   <div><div class="eyebrow">Built with With</div><h2 id="wipe-title">WIPE <span>Survival</span></h2>
+   <p>From a spiral to a twin-stick survival game. The same library now draws a battlefield that bends around your ship. Follow the action into the With source.</p>
+   <div class="game-links">
+    <a href="https://github.com/withlang-dev/wipe/blob/main/src/gamepads.w">Controller input <span>SDL3 ↗</span></a>
+    <a href="https://github.com/withlang-dev/wipe/blob/main/src/shaders.w">Glow and reactive grid <span>Shaders ↗</span></a>
+    <a href="https://github.com/withlang-dev/wipe/blob/main/src/audio.w">Sound effects <span>Audio ↗</span></a>
+   </div>
    <a class="btn outline" href="https://github.com/withlang-dev/wipe">Explore the game on GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a></div>
+  </div>
+ </section>
+ <section class="section" id="tools" aria-labelledby="tools-title">
+  <div class="wrap split">
+   <div>
+    <div class="eyebrow">The With toolchain</div>
+    <h2 id="tools-title">From one line to <em>a whole project.</em></h2>
+    <p>Try these commands in order in an empty directory. With creates a working project, complete with a test. Its settings and dependencies live in <code>with.toml</code>.</p>
+    <p>Run <code>with lsp</code> to start the language server for your editor. Bringing over a C library? <code>with migrate</code> translates C source into With.</p>
+    <div class="row links">
+     <a class="text-link" href="https://github.com/withlang-dev/with/blob/main/docs/toolchain/editor-support.md">Set up your editor ↗</a>
+     <a class="text-link" href="https://github.com/withlang-dev/with/blob/main/docs/toolchain/with-build.md">Project guide ↗</a>
+    </div>
+   </div>
+   <dl class="commands">
+    <div><dt>Create a project</dt><dd><code>with init .</code><button data-copy title="Copy command" aria-label="Copy with init ."><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg></button></dd></div>
+    <div><dt>Check the source</dt><dd><code>with check src/main.with</code><button data-copy title="Copy command" aria-label="Copy with check src/main.with"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg></button></dd></div>
+    <div><dt>Preview formatting</dt><dd><code>with fmt src/main.with</code><button data-copy title="Copy command" aria-label="Copy with fmt src/main.with"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg></button></dd></div>
+    <div><dt>Run tests</dt><dd><code>with test test/test_main.with</code><button data-copy title="Copy command" aria-label="Copy with test test/test_main.with"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg></button></dd></div>
+    <div><dt>Run the program</dt><dd><code>with run</code><button data-copy title="Copy command" aria-label="Copy with run"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg></button></dd></div>
+    <div><dt>Build a native binary</dt><dd><code>with build</code><button data-copy title="Copy command" aria-label="Copy with build"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg></button></dd></div>
+   </dl>
+  </div>
+  <div id="compiler" class="wrap">
+   <div class="eyebrow">The compiler itself</div>
+   <p>With builds its own compiler. We use that compiler to build it again, then check that the two builds are identical down to the last byte.</p>
+   <a class="text-link" href="https://github.com/withlang-dev/with/tree/main/src">Explore the compiler ↗</a>
   </div>
  </section>
  <section class="section install" id="install" aria-labelledby="install-title">
   <div class="wrap install-grid">
    <div><div class="eyebrow">Get With</div><h2 id="install-title">One command.<br><em>One binary.</em></h2>
-    <p>The compiler includes the tools it needs to build native programs. Choose your shell, copy the command and run it in a terminal.</p>
-    <a class="text-link" href="https://github.com/withlang-dev/with/releases/latest">Binaries and checksums <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a></div>
+    <p>With includes LLVM, Clang, the linker and the standard library. No system LLVM required.</p>
+    <p>With is in active development. The language and APIs can change before 1.0.</p>
+    <div class="row links"><a class="text-link" href="https://github.com/withlang-dev/with/releases/latest">Binaries and checksums ↗</a><a class="text-link" href="https://github.com/withlang-dev/with/blob/main/LICENSE">MIT license ↗</a></div>
+    <span class="fine">macOS on Apple silicon · Linux and Windows on x64 and Arm64. For Arm64 Linux or Windows, download the binary directly.</span>
+   </div>
    <div>
     <div class="choices" id="platform" role="group" aria-label="Choose your shell">
      <button aria-pressed="true">macOS / Linux</button><button aria-pressed="false">PowerShell</button><button aria-pressed="false">cmd.exe</button>
     </div>
-    <div class="console"><code id="command">curl -fsSL https://withlang.org/installer/install.sh | sh</code><div class="tools"><button aria-label="Copy install command" title="Copy install command" data-copy><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg><span>Copy</span></button></div></div>
+    <div class="console"><code id="command" tabindex="0">curl -fsSL https://withlang.org/installer/install.sh | sh</code><div class="tools"><button aria-label="Copy install command" title="Copy install command" data-copy><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg><span>Copy</span></button></div></div>
     <span class="fine"><span id="support">Apple silicon or x86-64 Linux. Installs to ~/.local/bin.</span> <a id="inspect" href="installer/install.sh">Read the installer</a></span>
     <h3>Try your first program</h3>
-    <div class="console"><code id="hello">with -e 'print("Hello, World!")'</code><div class="tools"><button aria-label="Copy first program" title="Copy first program" data-copy><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg><span>Copy</span></button></div></div>
-    <span class="fine">If your shell can’t find <code>with</code>, add the install directory to your <code>PATH</code> and open a new terminal.</span>
+    <div class="console"><code id="hello" tabindex="0">with -e 'print(6 * 7)'</code><div class="tools"><button aria-label="Copy first program" title="Copy first program" data-copy><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/></svg><span>Copy</span></button></div></div>
+    <span class="fine">This prints <code>42</code>. If your shell can’t find <code>with</code>, add the install directory to your <code>PATH</code> and open a new terminal.</span>
+    <details><summary>Installation options</summary><p class="fine">Set <code>WITH_INSTALL_DIR</code> to choose a directory or <code>WITH_VERSION</code> to pin a release tag such as <code>v0.16.1</code> before running the installer. You can also <a href="https://github.com/withlang-dev/with#build-from-source">build With from source</a>.</p></details>
    </div>
   </div>
  </section>
@@ -455,11 +650,18 @@ fn main:
    <img src="assets/eric.jpg" alt="Eric Hartford" loading="lazy" width="150" height="150">
    <div>
     <div class="eyebrow">The idea behind With</div>
-    <h2>Why type what the compiler knows?</h2>
-    <p>A programmer can spend years typing things the machine already knows. With gives that work to the compiler. When a choice matters, the programmer makes it.</p>
-    <p>Eric Hartford, creator of the Dolphin and Samantha model families, built With around that principle. Today, With compiles its own compiler.</p>
+    <h2>Built by someone who’s felt the friction.</h2>
+    <p>Eric Hartford spent 25 years building software, including at Microsoft, AWS, Intel, and eBay. Along the way, he became deeply familiar with more than a dozen programming languages, from C and C++ to C#, Scala, Kotlin, TypeScript, and Python.</p>
+    <p>Every language had something he loved. Every language had something he wished he could fix.</p>
+    <p>So he built With.</p>
+    <p>Today, With compiles its own compiler.</p>
     <div class="row"><a class="text-link" href="https://github.com/withlang-dev/with/blob/main/docs/mission.md">Read the mission <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a><a class="text-link" href="https://erichartford.com/the-with-programming-language">Eric’s story <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a></div>
    </div>
+  </div>
+ </section>
+ <section class="section closing" aria-labelledby="closing-title">
+  <div class="wrap row between"><h2 id="closing-title">Write less. <em>Prove more.</em></h2>
+   <div class="row links"><a class="btn primary" href="#install">Get With <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#download"/></svg></a><a class="btn outline" href="#code">Try the examples</a></div>
   </div>
  </section>
 </main>
@@ -501,10 +703,16 @@ for(let i=0;i<52;i++){
 
 // Source variants and observed results, checked with the v0.16.1 release.
 const fizz=$('#fizz'),example=$('#example');
+const visit=$('#visit'),spiral=$('#spiral');
+const visitText=visit.querySelector('code').textContent;
+const spiralText=spiral.querySelector('code').textContent;
 const samples={fizzbuzz:fizz.querySelector('code').textContent,inline:example.querySelector('code').textContent,...{
   "fizzbuzz-7": "for i in 1..=100:\n    match (i % 3, i % 7):\n        (0, 0) => \"FizzBuzz\"\n        (0, _) => \"Fizz\"\n        (_, 0) => \"Buzz\"\n        _      => f\"{i}\"\n    |> print",
   "indentation": "let times = [72, 310, 96, 850]\nlet limit = 250\n\nfor ms in times:\n    if ms >= limit:\n        print(ms)",
   "braces": "let times = [72, 310, 96, 850]\nlet limit = 250\n\nfor ms in times { if ms >= limit { print(ms) } }",
+  "expanded": "let times = [72, 310, 96, 850]\nlet limit = 250\n\nfor ms in times {\n    if ms >= limit {\n        print(ms)\n    }\n}",
+  "visit":visitText,
+  "borrow":visitText.replace('room: Room','room: &Room'),
   "greet": "fn greet(s: str): f\"Hi, {s}!\"\n\nfor s in [\"Ada\", \"Grace\", \"Lin\"]:\n    print(greet(s))",
   "resource": "type Room { id: i32 }\n\nimpl Drop for Room:\n    move fn drop():\n        print(f\"Closed {id}\")\n\nfn main:\n    let room = Room { id: 7 }\n    print(f\"Opened {room.id}\")",
   "math": "use c_import(\"math.h\")\n\nlet diagonal = hypot(3.0, 4.0)\nprint(diagonal)",
@@ -517,20 +725,24 @@ const lessons=[
  ['resource', 'With tracks who owns each resource and calls its destructor when its scope ends. Here the room closes automatically when main returns.', 'Opened 7\nClosed 7'],
  ['math', 'Import a C header and use its functions by name. Here the C math library finds the length of a diagonal.', '5']
 ];
-const codeTokens=/(\/\/.*|f?"[^"]*"|\b(?:fn|let|for|in|if|use|impl|move|type|var|match)\b|\b\d+\b|[a-zA-Z_]\w*(?=\()|\|>|=>)/g;
+const codeTokens=/(\/\/.*|f?"[^"]*"|\b(?:fn|let|for|in|if|use|impl|move|type|var|match|defer|while|not)\b|\b\d+\b|[a-zA-Z_]\w*(?=\()|\|>|=>)/g;
 function source(box,key){
  box.dataset.source=key;
  box.querySelector('.filename span').textContent=key+'.with';
+ highlight(box,samples[key]);
+}
+function highlight(box,text){
  const code=box.querySelector('code');
  code.replaceChildren();
- samples[key].split('\n').forEach((text,index)=>{
+ text.split('\n').forEach((text,index)=>{
   const line=document.createElement('span');
   line.className='line';line.dataset.line=index+1;
+  if(!text)line.append(document.createElement('br'));
   text.split(codeTokens).forEach((token,k)=>{
    if(k%2===0){line.append(token);return}
    const span=document.createElement('span');
    span.textContent=token;
-   span.className=token.startsWith('//')?'comment':token.includes('"')?'str':/^\d/.test(token)?'num':/^(?:fn|let|for|in|if|use|impl|move|type|var|match|\|>|=>)$/.test(token)?'kw':'call';
+   span.className=token.startsWith('//')?'comment':token.includes('"')?'str':/^\d/.test(token)?'num':/^(?:fn|let|for|in|if|use|impl|move|type|var|match|defer|while|not|\|>|=>)$/.test(token)?'kw':'call';
    if(box===fizz && index===1 && (token==='5'||token==='7'))span.classList.add('changed');
    line.append(span);
   });
@@ -538,6 +750,47 @@ function source(box,key){
  });
  box.querySelector('pre').scrollLeft=0;
 }
+const diagnostic=$('#visit samp').textContent,refusal=$('#verdict').textContent;
+function ownership(borrow){
+ press('#ownership',Number(borrow));
+ source(visit,borrow?'borrow':'visit');
+ visit.querySelector('[data-line="5"]').classList.add('focus');
+ visit.querySelector('[data-line="11"]').classList.add(borrow?'focus':'error');
+ $('#visit figcaption').classList.toggle('success',borrow);
+ $('#visit .tag').textContent=borrow?'Output':'Compiler diagnostic · excerpt';
+ $('#visit samp').textContent=borrow?'Visiting 7\nVisiting 7\nClosed 7':diagnostic;
+ $('#check-run').textContent=borrow?'with run borrow.with':'with check visit.with';
+ $('#verdict').textContent=borrow?'The & in &Room says visit borrows the room. Both calls stay exactly the same. The owner, main, closes the room once when it returns.':refusal;
+}
+$$('#ownership button').forEach((btn,i)=>btn.onclick=()=>ownership(i===1));
+ownership(false);
+
+highlight(spiral,spiralText.trimEnd());
+function expandSource(open){
+ spiral.classList.toggle('compact',!open);
+ $('#expand').setAttribute('aria-expanded',String(open));
+ $('#expand').textContent=open?'Collapse source':'Show full source';
+ $('#spiral-code').scrollTop=0;
+}
+expandSource(false);
+$('#expand').onclick=()=>expandSource(spiral.classList.contains('compact'));
+
+// Keep native controls available if scripting is disabled or playback fails.
+$$('.movie video').forEach((video,i)=>{
+ const play=document.createElement('button');
+ play.className='play';
+ play.setAttribute('aria-label',i?'Play WIPE Survival gameplay':'Play spiral demo');
+ play.innerHTML='<span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z"/></svg>'+(i?'Watch gameplay · 25s':'Watch demo · 28s')+'</span>';
+ video.controls=false;
+ video.after(play);
+ video.onplay=()=>{play.hidden=true;video.controls=true};
+ video.onended=()=>{video.controls=false;play.hidden=false};
+ play.onclick=async()=>{
+  try{await video.play();video.focus({preventScroll:true})}
+  catch{play.hidden=true;video.controls=true;feedback('Playback unavailable. Open the video directly.')}
+ };
+});
+
 const guide=$('#guide'),notes=$('#notes');
 let step=-1;
 function explain(index){
@@ -578,26 +831,31 @@ $('#flip').onclick=()=>{
 function press(group,index){
  $$(group+' button').forEach((el,i)=>el.setAttribute('aria-pressed',i===index?'true':'false'));
 }
-let block=0;
+let block=0,expanded=matchMedia('(max-width:560px)').matches;
 function show(i){
  const [key,description,output]=lessons[i];
- const file=i===0?['inline','indentation','braces'][block]:key;
+ const file=i===0?['inline','indentation',expanded?'expanded':'braces'][block]:key;
+ $('#format').hidden=i!==0||block!==2;
+ $('#format').textContent=expanded?'One line':'Expand';
+ $('#format').title=expanded?'Put both blocks on one line':'Show indented braces';
  press('.tour-nav',i);
  $('#description').textContent=description;
  $('#styles').hidden=i!==0;
  source(example,file);
- $('.output').textContent=output;
+ $('#example .output').textContent=output;
  $('#run').textContent='with run '+file+'.with';
 }
 $$('.tour-nav button').forEach((el,i)=>el.onclick=()=>show(i));
 $$('#styles button').forEach((el,i)=>el.onclick=()=>{block=i;press('#styles',i);show(0)});
+$('#format').onclick=()=>{expanded=!expanded;show(0)};
 show(0);
 const commands=[$('#command').textContent,'irm https://withlang.org/installer/install.ps1 | iex','curl.exe -L -o install.cmd https://withlang.org/installer/install.cmd\ninstall.cmd'];
 const first=$('#hello').textContent,unix=$('#support').textContent;
 function platform(i){
  press('#platform',i);
  $('#command').textContent=commands[i];
- $('#hello').textContent=i===2?'with -e "print(42)"':i===1?"with -e 'print(42)'":first;
+ $('#hello').textContent=i===2?'with -e "print(6 * 7)"':first;
+ $('#command').scrollLeft=0;
  $('#inspect').href='installer/install.'+['sh','ps1','cmd'][i];
  $('#support').textContent=i?'Windows x64. Installs to %USERPROFILE%\\.local\\bin.':unix;
 }
@@ -610,19 +868,16 @@ function feedback(text){
  notice=setTimeout(()=>$('#feedback').textContent='',2400);
 }
 $$('[data-copy]').forEach(btn=>btn.onclick=async()=>{
- const box=btn.closest('.editor,.console,.steps li');
- const code=box.querySelector('textarea')||box.querySelector('code');
- const text=box.dataset.source?samples[box.dataset.source]:code.textContent;
+ const box=btn.closest('.editor,.console,dd');
+ const code=box.querySelector('code');
+ const text=box===spiral?spiralText:box.dataset.source?samples[box.dataset.source]:code.textContent;
  try{
   await navigator.clipboard.writeText(text);
-  feedback(box.classList.contains('console')?'Command copied':'Source copied');
+  feedback(box.classList.contains('editor')?'Source copied':'Command copied');
  }catch{
-  if(code.matches('textarea')){
-   code.hidden=false;code.focus();code.select();
-  }else{
-   const range=document.createRange();range.selectNodeContents(code);
-   const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-  }
+  if(box===spiral)expandSource(true);
+  const range=document.createRange();range.selectNodeContents(code);
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
   feedback('Selected. Copy with ⌘C or Ctrl+C.');
  }
 });
@@ -632,7 +887,7 @@ $$('[data-download]').forEach(btn=>btn.onclick=()=>{
  a.href=URL.createObjectURL(new Blob([samples[key]+'\n'],{type:'text/plain;charset=utf-8'}));
  a.download=key+'.with';a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
- feedback('with run '+a.download);
+ feedback((key==='visit'?'with check ':'with run ')+a.download);
 });
 })();
 </script>
