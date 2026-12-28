@@ -20,14 +20,14 @@ vec2 tile(vec2 q, float s, vec2 dims, vec2 size) {
 }
 float volume(vec2 q,float y,float f) {
     float s=y*128.0-0.5;
-    vec2 dim=vec2(256.0,72.0),sz=vec2(1024.0,2304.0);
+    vec2 sz=vec2(textureSize(VOL,0).xy),dim=sz/vec2(4.0,32.0);
     vec2 a=tile(q,mod(floor(s),128.0),dim,sz);
     vec2 b=tile(q,mod(floor(s)+1.0,128.0),dim,sz);
     return mix(textureLod(VOL,vec3(a,f),0.0).r,textureLod(VOL,vec3(b,f),0.0).r,fract(s));
 }
 float bubbles(vec2 q,float y,float f) {
     float s=y*64.0-0.5;
-    vec2 dim=vec2(128.0,36.0),sz=vec2(512.0,576.0);
+    vec2 sz=vec2(textureSize(AER,0).xy),dim=sz/vec2(4.0,16.0);
     vec2 a=tile(q,mod(floor(s),64.0),dim,sz);
     vec2 b=tile(q,mod(floor(s)+1.0,64.0),dim,sz);
     return mix(textureLod(AER,vec3(a,f),0.0).r,textureLod(AER,vec3(b,f),0.0).r,fract(s));

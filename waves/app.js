@@ -1,5 +1,5 @@
 import {loadEngine} from './engine.js';
-import {createRenderer} from './gpu.js';
+import {createRenderer} from './gpu.js?v=2';
 
 const canvas = document.querySelector('canvas');
 const error = document.querySelector('#error');
@@ -20,13 +20,15 @@ canvas.addEventListener('webglcontextlost', () => stop(new Error('The browser lo
 
 async function start() {
   const engine = await loadEngine();
-  const draw = await createRenderer(canvas, engine, manual);
+  const {draw, compact} = await createRenderer(canvas, engine, manual);
   const gl = canvas.getContext('webgl2');
   const [maxW, maxH] = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
   const maxBuffer = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE);
   function render(dt) {
     const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
-    const ratio = Math.min(devicePixelRatio, maxW / w, maxH / h, maxBuffer / Math.max(w, h));
+    // Bound the ray count on high-DPI phones without changing the viewport.
+    const scale = compact ? Math.min(1, Math.sqrt(360000 / (w * h))) : devicePixelRatio;
+    const ratio = Math.min(scale, maxW / w, maxH / h, maxBuffer / Math.max(w, h));
     const width = Math.max(1, Math.round(w * ratio)), height = Math.max(1, Math.round(h * ratio));
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;

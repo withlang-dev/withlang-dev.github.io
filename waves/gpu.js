@@ -15,7 +15,7 @@ function check(gl, operation) {
 async function program(gl, name) {
   async function compile(stage, suffix) {
     const path = 'shaders/' + name + '.' + suffix;
-    const source = await (await asset(path)).text();
+    const source = await (await asset(path + '?v=2')).text();
     const shader = gl.createShader(stage);
     gl.shaderSource(shader, header + source);
     gl.compileShader(shader);
@@ -52,7 +52,12 @@ function texture(gl, program, name, unit, target, repeat = false) {
 
 // Fetch compressed pages in parallel, then decode one atlas at a time.
 // Each group of rows is a wave frame. Upload its red channel directly.
-async function uploadAtlases(gl, prefix, width, height, per) {
+async function uploadAtlases(gl, prefix, width, height, per, compact) {
+  // Each tile has even dimensions, so a 2:1 reduction never mixes slices.
+  if (compact) {
+    width /= 2;
+    height /= 2;
+  }
   const target = gl.TEXTURE_2D_ARRAY;
   gl.texStorage3D(target, 1, gl.R8, width, height, 104);
   check(gl, 'Wave texture allocation');
@@ -63,8 +68,10 @@ async function uploadAtlases(gl, prefix, width, height, per) {
     return {name, blob: await response.blob(), start: i * per};
   }));
   for (const {name, blob, start} of pages) {
-    const image = await createImageBitmap(blob, options);
     const count = Math.min(104 - start, per);
+    const image = await createImageBitmap(blob, compact
+      ? {...options, resizeWidth: width, resizeHeight: height * count, resizeQuality: 'low'}
+      : options);
     try {
       if (image.width !== width || image.height !== height * count) {
         throw new Error(`Unexpected dimensions for ${name} (${image.width} × ${image.height})`);
@@ -90,29 +97,31 @@ export async function createRenderer(canvas, engine, manual) {
     preserveDrawingBuffer: manual,
   });
   if (!gl || !gl.getContextAttributes().depth) throw new Error('A WebGL 2 context with depth is required.');
-  if (!gl.getExtension('OES_texture_float_linear')) throw new Error('This GPU cannot filter float textures.');
-  if (gl.getParameter(gl.MAX_TEXTURE_SIZE) < 2304 || gl.getParameter(gl.MAX_ARRAY_TEXTURE_LAYERS) < 145) {
-    throw new Error('The wave needs at least 2304 pixels and 145 layers per texture array.');
-  }
+  // WebGL 2 can filter half floats without extensions. The driver converts
+  // the original Float32Array uploads to the chosen storage format.
+  const linear32 = gl.getExtension('OES_texture_float_linear');
+  const compact = !linear32 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 2304 ||
+    matchMedia('(pointer: coarse)').matches;
+  const fieldFormat = linear32 ? gl.RGBA32F : gl.RGBA16F;
   const [ocean, spray] = await Promise.all([program(gl, 'ocean'), program(gl, 'spray')]);
   gl.useProgram(ocean.id);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
   const array = gl.TEXTURE_2D_ARRAY, flat = gl.TEXTURE_2D;
   texture(gl, ocean.id, 'VOL', 0, array);
-  await uploadAtlases(gl, 'd', 1024, 2304, 7);
+  await uploadAtlases(gl, 'd', 1024, 2304, 7, compact);
   texture(gl, ocean.id, 'AER', 1, array);
-  await uploadAtlases(gl, 'a', 512, 576, 28);
+  await uploadAtlases(gl, 'a', 512, 576, 28, compact);
   texture(gl, ocean.id, 'LIP', 2, array);
   gl.texImage3D(array, 0, gl.R8, 256, 72, 145, 0, gl.RED, gl.UNSIGNED_BYTE, engine.lip);
   texture(gl, ocean.id, 'VEL', 3, array);
   gl.texImage3D(array, 0, gl.RG8, 64, 18, 104, 0, gl.RG, gl.UNSIGNED_BYTE, engine.vel);
   texture(gl, ocean.id, 'YT', 4, flat);
-  gl.texStorage2D(flat, 1, gl.RGBA32F, 1024, 1);
+  gl.texStorage2D(flat, 1, fieldFormat, 1024, 1);
   texture(gl, ocean.id, 'SEA', 5, array, true);
-  gl.texStorage3D(array, 1, gl.RGBA32F, 128, 128, 3);
+  gl.texStorage3D(array, 1, fieldFormat, 128, 128, 3);
   texture(gl, ocean.id, 'SKY', 6, flat);
-  gl.texImage2D(flat, 0, gl.RGB32F, 256, 64, 0, gl.RGB, gl.FLOAT, engine.sky);
+  gl.texImage2D(flat, 0, linear32 ? gl.RGB32F : gl.RGB16F, 256, 64, 0, gl.RGB, gl.FLOAT, engine.sky);
   const triangle = gl.createVertexArray(), particles = gl.createVertexArray();
   gl.bindVertexArray(particles);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -130,7 +139,7 @@ export async function createRenderer(canvas, engine, manual) {
     gl.uniform4fv(p.uniforms, engine.uniforms);
   }
   let first = true;
-  return () => {
+  function draw() {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.activeTexture(gl.TEXTURE4);
     gl.texSubImage2D(flat, 0, 0, 0, 1024, 1, gl.RGBA, gl.FLOAT, engine.crest);
@@ -152,5 +161,6 @@ export async function createRenderer(canvas, engine, manual) {
     }
     if (first || manual) check(gl, 'Rendering');
     first = false;
-  };
+  }
+  return {draw, compact};
 }
