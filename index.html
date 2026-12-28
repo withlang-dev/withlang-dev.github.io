@@ -178,7 +178,11 @@ h1 em{font-size:1.22em}
 .install details p.fine{margin:10px 0 0;line-height:1.9;overflow-wrap:anywhere}
 summary{font-size:14px;color:var(--sea);cursor:pointer;font-weight:650}
 .movie{background:#090e14;border-radius:17px;overflow:hidden;border:1px solid var(--edge);position:relative;line-height:0}
-video{display:block;width:100%;height:auto}
+video,.wave-view img{display:block;width:100%;height:auto}
+.wave-view iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+#waves figcaption a,#waves-stop{color:var(--sea);font-weight:700}
+#waves figcaption a:hover,#waves-stop:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1000px){#waves .split{grid-template-columns:.85fr 1.15fr}}
 .play{position:absolute;inset:0;display:grid;place-content:center;color:white;background:#0508131f}
 .play span{border:1px solid #ffffff59;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;background:#08131be8;font:700 15px var(--sans);padding:15px 22px;box-shadow:0 6px 35px #0007}
 .play svg{fill:var(--teal);stroke:none}
@@ -597,6 +601,29 @@ fn main:
    <a class="btn outline" href="https://github.com/withlang-dev/wipe">Explore the game on GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a></div>
   </div>
  </section>
+ <section class="section" id="waves" aria-labelledby="waves-title">
+  <div class="wrap split">
+   <div>
+    <div class="eyebrow">With + WebAssembly</div>
+    <h2 id="waves-title">Waves <em>in real time.</em></h2>
+    <p>Float at the waterline as a breaker rolls overhead. The same With code simulates the swell, spray and camera motion in your browser and in a native macOS window.</p>
+    <p>Inspiration and wave data from <a class="text-link" href="https://makinami.komm64.com/">komm64’s Makinami ↗</a>.</p>
+    <a class="btn outline" href="https://github.com/withlang-dev/waves">Explore the source on GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+   </div>
+   <figure>
+    <div class="movie wave-view">
+     <img src="assets/waves-poster.jpg" width="1152" height="648" loading="lazy" alt="A breaking wave seen from just above the water">
+     <a class="play" id="waves-run" href="waves/"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z"/></svg>Run live demo</span></a>
+     <iframe hidden title="Waves live ocean simulation"></iframe>
+    </div>
+    <figcaption class="fine row between">
+     <span id="waves-size">WebGL 2 · 15 MB</span>
+     <button id="waves-stop" hidden>Stop demo</button>
+     <a href="waves/">Open standalone <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a>
+    </figcaption>
+   </figure>
+  </div>
+ </section>
  <section class="section" id="tools" aria-labelledby="tools-title">
   <div class="wrap split">
    <div>
@@ -667,7 +694,7 @@ fn main:
 </main>
 <footer><div class="wrap"><div class="foot-grid">
  <div><a href="#home" class="wordmark" aria-label="With home"><svg aria-hidden="true" viewBox="0 0 42 34"><use href="#mark"/></svg><span>with<b>.</b></span></a><p>A native systems language, built to remove the suffering.</p><a href="https://github.com/withlang-dev/with/releases">Releases <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a></div>
- <div><h3>Learn</h3><a href="https://github.com/withlang-dev/with/blob/main/docs/guide/with-idiomatic-guide.md">Idiomatic With</a><a href="https://github.com/withlang-dev/with/blob/main/docs/spec/README.md">Specification</a><a href="https://github.com/withlang-dev/with/tree/main/examples">Examples</a><a href="https://github.com/withlang-dev/with/blob/main/docs/mission.md">Mission</a><a href="https://github.com/withlang-dev/with/issues">Issues</a></div>
+ <div><h3>Learn</h3><a href="https://github.com/withlang-dev/with/blob/main/docs/guide/with-idiomatic-guide.md">Idiomatic With</a><a href="https://github.com/withlang-dev/with/blob/main/docs/spec/README.md">Specification</a><a href="https://github.com/withlang-dev/with/tree/main/examples">Examples</a><a href="#waves">Waves live demo</a><a href="https://github.com/withlang-dev/with/blob/main/docs/mission.md">Mission</a><a href="https://github.com/withlang-dev/with/issues">Issues</a></div>
  <div><h3>Community</h3><a href="https://github.com/withlang-dev/with">GitHub</a><a href="https://discord.gg/f7u2MRuPSa">Discord</a><a href="https://www.reddit.com/r/withlang/">Reddit</a><a href="https://x.com/QuixiAI">X</a><a href="https://huggingface.co/QuixiAI">Hugging Face</a></div>
  <div><h3>Founder</h3><a href="https://erichartford.com">Eric Hartford</a><a href="https://www.linkedin.com/in/ehartford">LinkedIn</a><a href="https://huggingface.co/ehartford">Hugging Face</a><a href="https://quixi.ai">Quixi AI</a></div>
 </div><div class="footnote row between"><span>© 2026 With · Created by Eric Hartford</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwithlang.org%2F">Share on LinkedIn <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></a></div>
@@ -774,6 +801,22 @@ function expandSource(open){
 }
 expandSource(false);
 $('#expand').onclick=()=>expandSource(spiral.classList.contains('compact'));
+
+// Load the wave data only on request. Unloading the frame releases its GPU resources.
+const runWaves=$('#waves-run'),stopWaves=$('#waves-stop'),waveFrame=$('.wave-view iframe');
+function showWaves(active){
+ if(active)waveFrame.src=runWaves.href;
+ else waveFrame.removeAttribute('src');
+ waveFrame.hidden=stopWaves.hidden=!active;
+ runWaves.hidden=$('.wave-view img').hidden=$('#waves-size').hidden=active;
+ (active?stopWaves:runWaves).focus({preventScroll:true});
+}
+runWaves.onclick=event=>{
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ showWaves(true);
+};
+stopWaves.onclick=()=>showWaves(false);
 
 // Keep native controls available if scripting is disabled or playback fails.
 $$('.movie video').forEach((video,i)=>{

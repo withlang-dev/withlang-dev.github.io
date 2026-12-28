@@ -14,7 +14,8 @@ The language itself lives at
 | `installer/install.sh` | Unix (macOS / Linux) installer — the primary install path. |
 | `installer/install.ps1` | Windows PowerShell installer. |
 | `installer/install.cmd` | Windows `cmd.exe` wrapper (fetches and runs `install.ps1`). |
-| `assets/` | Images (founder headshot). |
+| `assets/` | Homepage images, posters and videos. |
+| `waves/` | Standalone [Waves](https://withlang.org/waves/) WebAssembly build. The homepage loads it on request. |
 | `.github/workflows/installer-uat.yml` | Installer UAT — see below. |
 | `CNAME` | `withlang.org`. |
 
@@ -47,5 +48,12 @@ can't silently break:
 
 ## Develop
 
-No build tools. Open `index.html` in a browser. Edit and refresh. Keep the
-single-file, dependency-free structure.
+The landing page has no build step. Serve the repository over HTTP to test
+the live demo. Run `python3 -m http.server 8098 --bind 127.0.0.1` here, open
+[the showcase](http://127.0.0.1:8098/#waves) and choose **Run live demo**.
+Check **Stop demo** and [the standalone page](http://127.0.0.1:8098/waves/).
+
+To update the demo, build [withlang-dev/waves](https://github.com/withlang-dev/waves)
+with `with build :wasm` in that checkout. Copy the contents of `out/site/`
+into `waves/` and `docs/waves.jpg` to `assets/waves-poster.jpg`. The Pages
+workflow publishes these static files directly.

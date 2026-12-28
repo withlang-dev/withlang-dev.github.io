@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Waves · A With WebAssembly demo</title>
+  <meta name="description" content="Float at the waterline in a real-time ocean simulation built with the With Programming Language and WebGL 2. Inspired by komm64’s Makinami.">
+  <style>
+    html, body, canvas { width: 100%; height: 100%; margin: 0; display: block }
+    body { background: #0c232b; color: #fff; font: 1rem/1.5 system-ui, sans-serif }
+    #loading { position: absolute; inset: 0; display: grid; place-content: center }
+    [hidden] { display: none }
+    #error { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1em }
+  </style>
+  <noscript><style>canvas, #loading { display: none }</style></noscript>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas aria-label="Waves breaking over a floating camera"></canvas>
+  <div id="loading" role="status">Loading Waves…</div>
+  <div id="error" role="alert" hidden></div>
+  <noscript>Waves needs JavaScript and WebGL 2.</noscript>
+</body>
+</html>
